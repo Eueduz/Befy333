@@ -1,0 +1,167 @@
+Aqui vai uma melhor descrição das 3 sessões “Mães”. 
+
+Agenda: 
+A Agenda é onde o profissional acompanha e gerencia todos os agendamentos.
+Visão Geral e Filtros:
+
+No topo, dois cards informam rapidamente a quantidade de agendamentos confirmados e pendentes.
+Filtros para busca por dia, semana ou mês e por tipo de serviço.
+Exibição em um grande card central, com calendário lateral que marca os dias com agendamentos e permite clique para ver detalhes.
+
+Criação de Novo Agendamento:
+Botão "Novo" para criar agendamento manual:
+Etapa 1 – Dados do cliente: Nome e WhatsApp (obrigatórios), E-mail e CPF (opcionais).
+Etapa 2 – Escolha do tipo de serviço.
+Etapa 3 – Escolha de dia e horário disponível.
+
+Gestão Visual dos Horários:
+Dia dividido em blocos de 15 minutos.
+Serviços ocupam o número de blocos correspondente à sua duração.
+Para serviços em grupo, cada bloco mostra vagas restantes até lotar.
+
+Estados exibidos:
+Livre – disponível.
+Ocupado – já reservado.
+X vagas – serviços com possibilidade de múltiplos agendamentos no mesmo horario com espaço disponível.
+Lotado – sem vagas restantes.
+Sistema de Conflito Inteligente:
+Bloqueia horários automaticamente com base na duração do serviço.
+Respeita pausas e expediente definido.
+
+Para serviços com essa configuração definida, permite múltiplos clientes até o limite configurado na criação do serviço.
+
+
+
+
+Serviços 
+
+
+
+A seção de Serviços é o coração do sistema para profissionais. É onde eles cadastram, gerenciam e organizam todos os serviços que oferecem aos clientes. Funciona como um "catálogo digital" dos seus atendimentos.
+
+Suas funcionalidades
+1. Gestão Completa de Serviços
+Criar novos serviços com detalhes completos (nome, descrição, preço, duração)
+Editar serviços existentes para manter informações atualizadas
+Excluir serviços que não são mais oferecidos
+Visualizar todos os serviços em uma interface organizada
+
+2. Configurações Avançadas
+Duração personalizada (mínimo 15 min, máximo 8h, em intervalos de 15 min)
+Sistema de descontos (percentual configurável com prévia do preço final)
+
+Múltiplos clientes (serviços que oferecem a opção de atendimento no mesmo horário )
+Tempos de preparação e limpeza (para organizar melhor a agenda, esse tempo também deve ser configurado de 15 em 15 minutos, pois irá contar na parte de agendamento, também terá a opção de que não precisa de tempo para preparação )
+Categorização (corte, coloração, manicure, etc.)
+Restrições (idade, gênero, equipamentos especiais)
+
+3. Interface Intuitiva
+Cards visuais mostrando cada serviço com imagem, preço e informações
+Filtros inteligentes (todos, ativos, em promoção)
+Estatísticas em tempo real (total de serviços, preço médio, promoções)
+Sistema de busca para encontrar serviços rapidamente
+4. Compartilhamento Público
+Link único para que clientes vejam todos os serviços
+Página pública otimizada para agendamentos
+A Ligação Entre Serviços e Expediente
+Imagine o expediente como uma agenda vazia e os serviços como blocos de LEGO que precisam se encaixar perfeitamente nessa agenda. Cada serviço tem um tamanho específico (duração) e precisa ocupar o espaço certo na agenda do profissional.
+
+Como Funciona na Prática
+1. O Expediente Define o "Espaço Disponível"
+Expediente: "Trabalho das 8h às 18h, com pausa das 12h às 13h"
+Sistema: "Tenho 9 horas livres para distribuir os serviços"
+2. Os Slots São as "Divisões do Tempo"
+O sistema divide o expediente em pedacinhos de 15 minutos (slots):
+
+08:00-08:15 ✅
+08:15-08:30 ✅
+08:30-08:45 ✅
+08:45-09:00 ✅
+E assim por diante...
+3. Os Serviços "Ocupam" os Slots
+Exemplo 1: Corte Simples (30 min)
+
+Cliente agenda às 9h
+Sistema pensa: "Preciso de 2 slots (30min ÷ 15min = 2)"
+Reserva: 09:00-09:15 + 09:15-09:30
+Resultado: Horário ocupado das 9h às 9h30
+Exemplo 2: Coloração (2 horas)
+
+Cliente agenda às 14h
+Sistema pensa: "Preciso de 8 slots (120min ÷ 15min = 8)"
+Reserva: 14:00, 14:15, 14:30, 14:45, 15:00, 15:15, 15:30, 15:45
+Resultado: Horário ocupado das 14h às 16h
+Tipos de Ocupação de Slots
+🔴 Serviços Individuais (maioria)
+1 cliente = bloqueia todos os slots necessários
+Exemplo: Manicure (45min) → bloqueia 3 slots consecutivos
+Ninguém mais pode agendar nesses horários
+🟡 Serviços para Múltiplos Clientes
+Permite várias pessoas no mesmo horário
+Exemplo: Aula de yoga (60min, máximo 5 pessoas)
+Sistema conta: "2 pessoas agendaram, ainda cabem 3"
+Slots ficam "parcialmente ocupados"
+Como o Sistema Pensa ao Mostrar Disponibilidade
+Para o Cliente Que Quer Agendar:
+Cliente escolhe: "Quero um corte (30min) para amanhã" (lembrando que esse tempo do serviço foi configurado em sua criação)
+
+Sistema verifica:
+
+"Expediente: 8h às 18h"
+"Preciso de 2 slots consecutivos livres"
+"Já tem agendamento às 9h (ocupa 2 slots)"
+"Pausa das 12h às 13h (4 slots indisponíveis)"
+Sistema mostra:
+
+✅ 08:00 - Livre
+✅ 08:30 - Livre
+❌ 09:00 - Ocupado (já tem cliente)
+✅ 09:30 - Livre
+❌ 12:00 - Pausa
+✅ 13:00 - Livre
+Regras Inteligentes do Sistema
+1. Não Quebra Serviços
+Se um serviço demora 45min, não aceita agendamento às 17:30
+Porque não caberia no expediente (terminaria às 18:15)
+2. Respeita Pausas
+Não permite agendar serviço que "atravessaria" o horário de almoço
+Exemplo: Serviço de 90min às 11:30 → NÃO (passaria da pausa 12h-13h)
+3. Considera Múltiplos Clientes
+Serviço com múltiplos agendamentos: mostra "👥 3 vagas" se ainda cabem pessoas
+Serviço individual: mostra "❌ Ocupado" se já tem alguém
+Exemplo Prático Completo
+Profissional: Cabeleireira
+Expediente: 9h às 17h (pausa 12h-13h)
+Serviços:
+
+Corte (30min) - individual
+Escova (45min) - individual
+Workshop (120min) - até 8 pessoas
+Agenda do Dia:
+
+09:00 - João (Corte, 30min) → ocupa slots 09:00 e 09:15
+10:00 - Workshop → ocupa slots 10:00 até 12:00 (5 pessoas agendadas)
+14:00 - Maria (Escova, 45min) → ocupa slots 14:00, 14:15, 14:30
+Sistema mostra para novos clientes:
+
+❌ 09:00-09:30: Ocupado (João)
+✅ 09:30-10:00: Livre para corte/escova
+🟡 10:00-12:00: Luzes (3 vagas restantes)
+❌ 12:00-13:00: Pausa
+✅ 13:00-14:00: Livre
+❌ 14:00-14:45: Ocupado (Maria)
+✅ 14:45-17:00: Livre
+Por Que Essa Integração é Importante?
+Evita Conflitos: Não permite dois cortes no mesmo horário
+Otimiza Tempo: Aproveita todos os espaços livres na agenda
+Flexibilidade: Permite serviços de durações diferentes
+Múltiplos Clientes: Maximiza receita 
+Experiência do Cliente: Mostra apenas horários realmente disponíveis
+O sistema funciona como um Tetris inteligente, onde cada serviço é uma peça que precisa se encaixar perfeitamente na agenda, respeitando o expediente, as pausas e os outros compromissos já marcados.
+
+Mais exemplo:
+
+Um serviço pode permitir múltiplos agendamentos para o mesmo horário, nesse caso o serviço A poderá ser marcado no mesmo horário, o serviço B também, pois ele também tem essa configuração. Já o serviço C não poderá ser marcado de uma forma se tratando de múltiplos horários pois ele não tem essa configuração, nenhum outro serviço poderá ser marcado no mesmo horário que ele.
+
+
+Mas não esqueça do detalhamento técnico sobre tudo que foi dito, deve ser seguido ele!

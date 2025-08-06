@@ -1,0 +1,117 @@
+Befy — Marketplace de Beleza
+Cor principal: #FF6B6B
+Público-alvo: Profissionais (majoritariamente mulheres) de beleza e clientes que querem agendar serviços.
+
+Visão geral
+Befy é um marketplace de serviços de beleza que conecta profissionais (cabeleireiras, manicures, esteticistas etc.) a clientes em busca de agendamentos fáceis, rápidos e seguros.
+
+Para o MVP, as sessões “mães” são:
+
+Agenda – onde o profissional gerencia todos os agendamentos (confirmados, pendentes, filtros por dia/semana/mês, criação manual de agendamentos).
+
+Expediente – define dias e horários de trabalho, pausas e capacidade de agendamentos múltiplos ou individuais.
+
+Serviços – catálogo digital para criar, editar e excluir serviços, configurar duração, preços, descontos, preparação/limpeza e compartilhamento de link público.
+
+Todas as demais sessões (Dashboard, Clientes, Faturamento, Feed, Perfil do Cliente, Mensagens, Salvos etc.) devem ser criadas estruturalmente, mas deixadas vazias por enquanto.
+
+Stack tecnológico:
+
+Next.js + React (em TypeScript) para front-end e API Routes
+
+Node.js + TypeScript no back-end (dentro do Next.js)
+
+Supabase para banco de dados PostgreSQL, autenticação (Auth), RLS e Storage
+
+Stripe para pagamentos de assinatura
+
+Estratégia de desenvolvimento
+
+Banco de dados & Auth
+
+Criar esquema inicial no Supabase com tabelas: users, services, appointments, shifts (expediente), messages, coupons.
+
+Definir RLS e políticas de acesso para cada tabela (cliente só vê seus agendamentos; profissional só gerencia os seus).
+
+Implementar login e registro (email/senha) para Cliente e Profissional, incluindo páginas /login e /register.
+
+Configuração de rotas e layout
+
+Gerar pastas /pages com subpastas vazias para todas as sessões: /dashboard, /clientes, /faturamento, /feed-profissional, /perfil, /mensagens, /salvos, /buscar etc.
+
+Caso necessário, usar hash routes (#/) para o fluxo do cliente, mas priorizar rotas convencionais do Next.js.
+
+Criar componente de navegação lateral (menu hambúrguer) e barra inferior para profissionais, mas sem conteúdo interno ainda.
+
+Sessões principais
+
+Agenda:
+
+Página /agenda com dois cards de resumo (agendamentos confirmados e pendentes).
+
+Filtros (dia/semana/mês + tipo de serviço).
+
+Calendário lateral que marca dias com agendamentos.
+
+Botão “Novo” → wizard em 3 passos (dados do cliente, tipo de serviço, dia/horário).
+
+Renderizar slots de 15 min, cores/status (livre, ocupado, vagas, lotado), respeitando expediente e pausas.
+
+Expediente:
+
+Página /expediente com interface para selecionar dias de trabalho, horários de início/fim, pausas e alternar modo “adicionar/remover”.
+
+Cada opção configurável em blocos de 15 min.
+
+Serviços:
+
+Página /servicos listando cards de serviços (imagem, título, duração, preço, tags).
+
+Filtros (Todos, Ativos, Promoções).
+
+Botão “+ Novo Serviço” → formulário com campos completos (nome, descrição, preço, duração, categoria, dificuldade, múltiplos clientes, preparação/limpeza, restrições, descontos).
+
+Botão “Compartilhar” gera link público que mostra página otimizada para agendamento.
+
+Critérios e boas práticas
+
+Modularidade: cada componente, página ou serviço (lógica de banco) isolado em seu próprio arquivo/pasta.
+
+Comentários detalhados: todo código deve conter comentários explicando o propósito da função, suas entradas/saídas e como se integra com outras partes do sistema.
+
+TypeScript: tipar todas as props, respostas de API e dados do Supabase.
+
+Segurança: usar variáveis de ambiente para chaves (Supabase, Stripe) via Secrets do Replit; habilitar RLS; validar entradas no front e no back.
+
+Performance: lazy-load de componentes pesados, otimização de imagens via Next.js <Image>, evitar re-renders desnecessários.
+
+Testes iniciais: adicionar testes unitários simples para a lógica de cálculo de slots de agenda, duração de serviços e criação de agendamentos.
+
+O que fazer
+
+Começar imediatamente pela criação do esquema de banco e autenticação.
+
+Estruturar todas as rotas e componentes com layout básico e placeholders.
+
+Implementar agenda, expediente e serviços detalhadamente e testá-los manualmente no Replit.
+
+O que não fazer
+
+Não escrever código de Dashboard, Clientes, Faturamento, Feed Profissional, Mensagens e Salvos além do boilerplate inicial.
+
+Não expor chaves ou dados sensíveis no repositório.
+
+Não avançar para funcionalidades secundárias sem antes garantir que agenda, expediente e serviços estão 100% operacionais.
+
+Resultado esperado
+Assim que esse prompt for executado, teremos:
+
+Estrutura de pastas e rotas vazias para todas as sessões.
+
+Esquema de banco e autenticação funcionando.
+
+Telas iniciais de Agenda, Expediente e Serviços prontas para receber lógica detalhada.
+
+A partir daí, iremos iterar passo a passo, usando novos prompts para detalhar cada funcionalidade (ex.: “Implemente o filtro de ‘últimos 7 dias’ na Agenda”) e corrigir o que for preciso, sempre mantendo o padrão de comentários e modularidade.
+
+Vamos lá: por favor, gere o código inicial conforme descrito acima, com comentários explicativos e placeholders onde for aplicável.

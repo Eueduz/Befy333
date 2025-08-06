@@ -1,0 +1,57 @@
+ adicionar comentários detalhados e preparar a integração com Supabase.
+
+O que fazer:
+
+Em cada componente dentro de client/src/components/agenda/ (incluindo AgendaSection, os subcomponentes de calendário, filtros e wizard de “Novo Agendamento`):
+
+Adicione comentários no topo do arquivo explicando o propósito principal do componente.
+
+Para cada hook de estado (useState, useEffect etc.), descreva o que ele armazena ou faz (“const [filter, setFilter] armazena o tipo de filtro ativo — dia/semana/mês”).
+
+Em cada função (por ex. manipuladores de clique, formatação de dados), inclua um comentário antes explicando a lógica e os parâmetros de entrada/saída.
+
+Nos trechos JSX mais complexos (como renderização de slots de 15 min), comente a estrutura e explique como os dados do estado são utilizados para definir classes de estilo (livre, ocupado, vagas).
+
+Criar arquivo de cliente Supabase:
+
+Gere client/src/lib/supabase.ts contendo:
+
+ts
+Copiar
+Editar
+import { createClient } from '@supabase/supabase-js';
+
+// URL e ANON_KEY do Supabase vêm de variáveis de ambiente definidas como secrets no Replit
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
+/**
+ * Cliente Supabase para interagir com o banco de dados Befy.
+ * Usado em hooks e rotas API para consultar e manipular dados.
+ */
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+Comente cada bloco:
+
+Explique que as variáveis de ambiente devem estar configuradas em “Secrets” do Replit.
+
+Descreva para que serve o cliente (supabase) e como usá-lo nos hooks de dados.
+
+O que não fazer:
+
+Não alterar a lógica atual dos componentes, apenas adicione comentários.
+
+Não criar queries ou mutações adicionais nesta etapa, apenas preparar o cliente e a documentação inline.
+
+Formato:
+
+Use comentários em TypeScript (// e /** … */).
+
+Mantenha a consistência de estilo de código (indentação, aspas, ponto e vírgula).
+
+Contexto resumido:
+
+Plataforma Befy (Next.js/React + TypeScript).
+
+Sessão Agenda já criada, mas sem conexão com Supabase.
+
+Queremos agora documentar o código para facilitar a próxima fase (integração de dados).
